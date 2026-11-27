@@ -10,8 +10,8 @@ class CheckInternetCubit extends Cubit<CheckInternetState>{
 
   StreamSubscription? subscription;
   void checkInternet(){
-    subscription=Connectivity().onConnectivityChanged.listen((ConnectivityResult result) {
-      if(result==ConnectivityResult.wifi||result==ConnectivityResult.mobile){
+    subscription=Connectivity().onConnectivityChanged.listen((List<ConnectivityResult> results) {
+      if (results.any((r) => r != ConnectivityResult.none)) {
         emit(InternetConnectedState(message: "connected"));
       }else{
         emit(InternetNotConnectedState(message: "Not Connected"));
@@ -20,7 +20,7 @@ class CheckInternetCubit extends Cubit<CheckInternetState>{
   }
   @override
   Future<void> close() {
-    subscription!.cancel();
+    subscription?.cancel();
     return super.close();
   }
 

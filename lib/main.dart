@@ -20,7 +20,6 @@ void main() {
 }
 
 class MyApp extends StatelessWidget {
-  final navigatorKey=GlobalKey<NavigatorState>();
   MyApp({Key? key}) : super(key: key);
 
   // This widget is the root of your application.
@@ -39,7 +38,6 @@ class MyApp extends StatelessWidget {
         builder: (context, state) {
           if (state is ChangeLanguageState) {
             return WiredashApp(
-              navigatorKey: navigatorKey,
               child: MaterialApp(
                 title: 'Flutter Demo',
                 debugShowCheckedModeBanner: false,

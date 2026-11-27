@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'package:bloc/bloc.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:movie_app/core/usecases/base_usecase.dart';
@@ -43,7 +44,7 @@ class MovieCubit extends Cubit<MovieStates>{
 
       emit(NowPlayingMovieErrorState(message: e.toString()));
       nowPlayingIsLoading=false;
-      return print(e.toString());
+      return log(e.toString());
 
     }
 
@@ -69,11 +70,10 @@ class MovieCubit extends Cubit<MovieStates>{
 
       });
 
-      print("popular result="+popular.toString());
     }
     catch(e){
       emit(PopularMovieErrorState(message: e.toString()));
-      return print(e.toString());
+      return log(e.toString());
     }
   }
 
@@ -90,13 +90,12 @@ class MovieCubit extends Cubit<MovieStates>{
         emit(UpcomingMovieSuccessState());
         upcomingIsLoading=true;
         upcoming=r;
-        print("upcoming="+upcoming.toString());
       });
       emit(UpcomingMovieSuccessState());
     }catch (e){
       emit(UpcomingMovieErrorState(message: e.toString()));
       upcomingIsLoading=false;
-      return print("upComing Error="+e.toString());
+      return log("upComing Error="+e.toString());
     }
   }
 
@@ -120,11 +119,10 @@ class MovieCubit extends Cubit<MovieStates>{
         topRated=r;
       });
 
-      print("topRated result="+topRated.toString());
     }
     catch(e){
       emit(TopRatedMovieErrorState(message: e.toString()));
-      return print("error="+e.toString());
+      return log("error="+e.toString());
     }
   }
 

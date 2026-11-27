@@ -19,7 +19,6 @@ class SearchScreen extends StatelessWidget {
         builder: (context,state){
           var cubit=SearchCubit.get(context);
 
-          print("search="+cubit.searchList.toString());
           return Scaffold(
             appBar: AppBar(),
             body: IconButton(

@@ -1,6 +1,7 @@
 class ApiConstance{
   static const String baseUrl="https://api.themoviedb.org/3";
-  static const String apiKey="9c00afb9f04821fd4a07c79391873866";
+  // Pass at build/run time: --dart-define=TMDB_API_KEY=<your key>
+  static const String apiKey = String.fromEnvironment('TMDB_API_KEY');
 
   static const String nowPlayingMoviesPath="$baseUrl/movie/now_playing?api_key=$apiKey";
   static const String popularMoviesPath="$baseUrl/movie/popular?api_key=$apiKey";

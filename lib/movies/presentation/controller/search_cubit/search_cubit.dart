@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:movie_app/movies/domain/entities/movie.dart';
@@ -16,7 +17,6 @@ class SearchCubit extends Cubit<SearchStates>{
     try{
       final result=await getSearchUseCase(searchParameters);
       searchIsLoading=true;
-      print("search="+result.toString());
       result.fold((l) => emit(SearchErrorState()), (r){
         emit(SearchSuccessState());
         searchIsLoading=true;
@@ -26,7 +26,7 @@ class SearchCubit extends Cubit<SearchStates>{
     }catch (e){
       emit(SearchErrorState());
       searchIsLoading=false;
-      return print("Error in search="+e.toString());
+      return log("Error in search="+e.toString());
     }
   }
 }
