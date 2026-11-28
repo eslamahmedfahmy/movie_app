@@ -254,7 +254,6 @@ class MovieDetailsScreen extends StatelessWidget {
                   sliver: SliverToBoxAdapter(
                     child: TextButton(onPressed: (){
                       VideoParameters videoParameters=VideoParameters(movieId: parameters.movieId);
-                      print(videoParameters.movieId);
                       Navigator.push( context, MaterialPageRoute(
                           builder: (context){
                             return VideoScreen(videoParameters: videoParameters);
@@ -267,7 +266,6 @@ class MovieDetailsScreen extends StatelessWidget {
                   sliver: SliverToBoxAdapter(
                     child: TextButton(onPressed: (){
                       cubit.getKeywordsData(parameters.movieId);
-                      print("k="+cubit.keywords.toString());
 
 
                     }, child: Text("key"),),

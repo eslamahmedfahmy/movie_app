@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'package:bloc/bloc.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:movie_app/movies/domain/entities/video.dart';
@@ -18,7 +19,6 @@ class VideoCubit extends Cubit<VideoStates>{
     try{
       emit(VideoSuccessState());
       final result=await getMovieVideoUseCase.call(videoParameters);
-      print("vide="+result.toString());
       videoIsLoading=true;
       result.fold((l) => emit(VideoErrorState()), (r){
         emit(VideoSuccessState());
@@ -35,7 +35,7 @@ class VideoCubit extends Cubit<VideoStates>{
     }catch (e){
       emit(VideoErrorState());
       videoIsLoading=false;
-      return print(e.toString());
+      return log(e.toString());
     }
   }
 }

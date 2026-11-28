@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:bloc/bloc.dart';
 import 'package:movie_app/movies/domain/entities/keywords.dart';
@@ -31,7 +32,7 @@ class MovieDetailsCubit extends Cubit<MovieDetailsStates>{
     catch (e){
       emit(MovieDetailsErrorState());
       movieDetailIsLoading=false;
-      return print(e.toString());
+      return log(e.toString());
     }
   }
 
@@ -43,7 +44,6 @@ class MovieDetailsCubit extends Cubit<MovieDetailsStates>{
     try{
       emit(MovieRecommendationsSuccessState());
       final result=await getMovieRecommendationUseCase.call(recommendationId);
-      print("reco="+result.toString());
       recommendationIsLoading=true;
       result.fold((l) => emit(MovieRecommendationsErrorState()), (r){
         emit(MovieRecommendationsSuccessState());
@@ -52,7 +52,7 @@ class MovieDetailsCubit extends Cubit<MovieDetailsStates>{
       });
     }catch (e){
       emit(MovieRecommendationsErrorState());
-      return print(e.toString());
+      return log(e.toString());
     }
   }
 
@@ -68,7 +68,6 @@ class MovieDetailsCubit extends Cubit<MovieDetailsStates>{
       result.fold((l) => emit(KeywordsErrorState()), (r) {
         keywordsIsLoading=true;
         keywords=r;
-        print("kkkkkkkkk="+keywords.id.toString());
         emit(KeywordsSuccessState());
       });
       emit(KeywordsSuccessState());
@@ -76,7 +75,7 @@ class MovieDetailsCubit extends Cubit<MovieDetailsStates>{
     catch (e){
       emit(KeywordsErrorState());
       keywordsIsLoading=false;
-      return print(e.toString());
+      return log(e.toString());
     }
   }
 

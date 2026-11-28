@@ -30,10 +30,15 @@ abstract class BaseMovieRemoteDataSource{
 }
 
 class MovieRemoteDataSource extends BaseMovieRemoteDataSource{
+  // One shared client with timeouts instead of a new Dio() per request.
+  final Dio _dio = Dio(BaseOptions(
+    connectTimeout: const Duration(seconds: 10),
+    receiveTimeout: const Duration(seconds: 15),
+  ));
 
   @override
   Future<List<MovieModel>>getNowPlayingMovies()async{
-    final response=await Dio().get(
+    final response=await _dio.get(
       ApiConstance.nowPlayingMoviesPath,
 
     );
@@ -50,7 +55,7 @@ class MovieRemoteDataSource extends BaseMovieRemoteDataSource{
 
   @override
   Future<List<MovieModel>> getTopRatedMovies()async {
-    final response=await Dio().get(ApiConstance.topRatedMoviesPath);
+    final response=await _dio.get(ApiConstance.topRatedMoviesPath);
     if(response.statusCode==200){
       return List<MovieModel>.from((response.data["results"]as List).map((e) =>MovieModel.fromJson(e)));
     }
@@ -61,7 +66,7 @@ class MovieRemoteDataSource extends BaseMovieRemoteDataSource{
 
   @override
   Future<List<MovieModel>> getPopularMovies()async {
-    final response=await Dio().get(ApiConstance.popularMoviesPath);
+    final response=await _dio.get(ApiConstance.popularMoviesPath);
     if(response.statusCode==200){
       return List<MovieModel>.from((response.data["results"]as List).map((e) =>MovieModel.fromJson(e)));
     }
@@ -72,7 +77,7 @@ class MovieRemoteDataSource extends BaseMovieRemoteDataSource{
 
   @override
   Future<MovieDetailsModel> getMovieDetails(MovieDetailsParameters parameters) async{
-    final response=await Dio().get(ApiConstance.movieDetailsPath(parameters.movieId));
+    final response=await _dio.get(ApiConstance.movieDetailsPath(parameters.movieId));
     if(response.statusCode==200){
       return MovieDetailsModel.fromJson(response.data);
     }
@@ -83,7 +88,7 @@ class MovieRemoteDataSource extends BaseMovieRemoteDataSource{
 
   @override
   Future<List<MovieRecommendationModel>> getMovieRecommendation(MovieRecommendationParameters parameters)async {
-    final response=await Dio().get(ApiConstance.movieRecommendationPath(parameters.movieId),);
+    final response=await _dio.get(ApiConstance.movieRecommendationPath(parameters.movieId),);
     if(response.statusCode==200)
     {
 
@@ -97,7 +102,7 @@ class MovieRemoteDataSource extends BaseMovieRemoteDataSource{
 
   @override
   Future<List<MovieModel>> getUpcomingMovies()async {
-    final response=await Dio().get(ApiConstance.upcomingMoviesPath);
+    final response=await _dio.get(ApiConstance.upcomingMoviesPath);
     if(response.statusCode==200){
       return List<MovieModel>.from((response.data["results"]as List).map((e) =>MovieModel.fromJson(e)));
     }
@@ -108,7 +113,7 @@ class MovieRemoteDataSource extends BaseMovieRemoteDataSource{
 
   @override
   Future<List<VideoModel>> getMovieVideo(VideoParameters movieId) async{
-    final response=await Dio().get(ApiConstance.videoPath(movieId.movieId),);
+    final response=await _dio.get(ApiConstance.videoPath(movieId.movieId),);
     if(response.statusCode==200)
     {
 
@@ -122,7 +127,7 @@ class MovieRemoteDataSource extends BaseMovieRemoteDataSource{
 
   @override
   Future<List<MovieModel>> getSearchMovies(SearchParameters searchParameters)async {
-    final response=await Dio().get(
+    final response=await _dio.get(
       getPath(
           "search/movie",
           params: {
@@ -132,7 +137,6 @@ class MovieRemoteDataSource extends BaseMovieRemoteDataSource{
     );
     if(response.statusCode==200)
     {
-      print("Dio="+response.data);
       return List<MovieModel>.from((response.data["results"]as List).map((e) =>MovieModel.fromJson(e)));
     }
     else{
@@ -142,7 +146,7 @@ class MovieRemoteDataSource extends BaseMovieRemoteDataSource{
 
   @override
   Future<Keywords> getKeyword(int movieId)async {
-    final response=await Dio().get("https://api.themoviedb.org/3/movie/$movieId/keywords?api_key=9c00afb9f04821fd4a07c79391873866");
+    final response=await _dio.get("https://api.themoviedb.org/3/movie/$movieId/keywords?api_key=${ApiConstance.apiKey}");
     if(response.statusCode==200){
       return Keywords.fromJson(response.data);
     }

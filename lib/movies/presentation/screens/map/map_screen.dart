@@ -18,7 +18,6 @@ class _MapScreenState extends State<MapScreen> {
     bool services;
     LocationPermission locationPermission;
     services=await Geolocator.isLocationServiceEnabled();
-    print("services is ="+services.toString());
     if(services==false){
       AwesomeDialog(
         context: context,
@@ -35,9 +34,6 @@ class _MapScreenState extends State<MapScreen> {
         getLatLng();
       }
     }
-    print("///////////////////");
-    print("locationPermission="+locationPermission.toString());
-    print("///////////////////");
   }
 
   Future<Position> getLatLng()async{
@@ -85,14 +81,10 @@ class _MapScreenState extends State<MapScreen> {
           TextButton(
               onPressed:()async{
                 c1=await getLatLng();
-                print(c1.latitude);
-                print(c1.longitude);
-                List<Placemark> placemarks = await placemarkFromCoordinates(c1.latitude,c1.longitude);
-                print(placemarks[0].street);
+                List<Placemark> placemarks = await Geocoding().placemarkFromCoordinates(c1.latitude,c1.longitude);
                 //لو عايز احسب المسافه ما بين منطقتين
                 var distanceBetween=Geolocator.distanceBetween(c1.latitude, c1.longitude, 29.412864, 30.871979);
                 var distanceKM=distanceBetween/1000;
-                print("$distanceKM km");
               }, child: Text("Show Lat And Lang")),
         ],
       ),
