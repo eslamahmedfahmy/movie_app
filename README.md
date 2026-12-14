@@ -6,7 +6,7 @@ A Flutter movie browser powered by [The Movie Database (TMDB)](https://www.themo
 |------|---------|----------|--------|
 | ![Home](docs/screenshots/home.png) | ![Details](docs/screenshots/details.png) | ![Popular](docs/screenshots/popular.png) | ![Search](docs/screenshots/search.png) |
 
-Screenshots were taken from the web build. Trailers (WebView/YouTube), the map and geolocation are not available on web.
+Screenshots were taken from the web build in an earlier review; they have not been re-captured on this branch (see Verification). Trailers (WebView/YouTube), the map and geolocation are not available on web.
 
 ## Requirements
 
@@ -47,6 +47,16 @@ The map screen uses `google_maps_flutter`, which needs your own Google Maps API 
 - Web: add the Maps JavaScript API script with your key to `web/index.html`.
 
 Restrict the key to your app (package name or bundle id) in the Google Cloud console.
+
+## Verification
+
+Checked on this branch:
+
+- `flutter analyze`: no issues. The cleanup fixed 94 of them in code, with no `// ignore` comments and no lint rules turned off: the `material_ui` import migration, `super.` parameters, explicit parameter types, camelCase field names (the JSON keys are unchanged), `const` constructors, and the file names under `domain/useCase`.
+- `flutter test`: 3 tests pass. They replace the default counter test that shipped with the project and could never pass here; they cover `MovieModel.fromJson`, `MovieDetailsModel.fromJson` including the genre list, and value equality.
+- The CI workflow in `.github/workflows/flutter.yml` runs analyze, the tests and a debug APK build; the first push is its first real run.
+
+Not checked on this branch: the app running against TMDB. The screenshots above come from the earlier review's web build and have not been re-captured, because a fresh capture needs a TMDB v3 API key and the repo holds none.
 
 ## Notes
 
