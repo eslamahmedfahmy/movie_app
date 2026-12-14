@@ -7,8 +7,8 @@ import 'package:movie_app/movies/data/models/movie_model.dart';
 import 'package:movie_app/movies/data/models/movie_recommendation.dart';
 import 'package:movie_app/movies/data/models/video_model.dart';
 import 'package:movie_app/movies/domain/entities/keywords.dart';
-import 'package:movie_app/movies/domain/useCase/get_movie_details_useCase.dart';
-import 'package:movie_app/movies/domain/useCase/get_movie_recommendation_useCase.dart';
+import 'package:movie_app/movies/domain/useCase/get_movie_details_use_case.dart';
+import 'package:movie_app/movies/domain/useCase/get_movie_recommendation_use_case.dart';
 import 'package:movie_app/movies/domain/useCase/get_movie_video_usecase.dart';
 import 'package:movie_app/movies/domain/useCase/get_search_usecase.dart';
 

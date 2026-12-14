@@ -37,7 +37,6 @@ class _VideoScreenState extends State<VideoScreen> {
         listener: (context,state){},
         builder: (context,state){
           var cubit=VideoCubit.get(context);
-          List<Videos> video=cubit.videos;
 
           return Scaffold(
             appBar: AppBar(title: Text("Watch Trailers"),),

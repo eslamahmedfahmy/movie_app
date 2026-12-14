@@ -81,10 +81,7 @@ class _MapScreenState extends State<MapScreen> {
           TextButton(
               onPressed:()async{
                 c1=await getLatLng();
-                List<Placemark> placemarks = await Geocoding().placemarkFromCoordinates(c1.latitude,c1.longitude);
-                //لو عايز احسب المسافه ما بين منطقتين
-                var distanceBetween=Geolocator.distanceBetween(c1.latitude, c1.longitude, 29.412864, 30.871979);
-                var distanceKM=distanceBetween/1000;
+                await Geocoding().placemarkFromCoordinates(c1.latitude,c1.longitude);
               }, child: Text("Show Lat And Lang")),
         ],
       ),

@@ -2,8 +2,8 @@ import 'package:animate_do/animate_do.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:movie_app/core/network/api_constance.dart';
-import 'package:movie_app/movies/domain/useCase/get_movie_details_useCase.dart';
-import 'package:movie_app/movies/domain/useCase/get_movie_recommendation_useCase.dart';
+import 'package:movie_app/movies/domain/useCase/get_movie_details_use_case.dart';
+import 'package:movie_app/movies/domain/useCase/get_movie_recommendation_use_case.dart';
 import 'package:movie_app/movies/presentation/screens/movie_detail.dart';
 import 'package:shimmer/shimmer.dart';
 

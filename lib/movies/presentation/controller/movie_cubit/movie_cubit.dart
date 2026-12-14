@@ -1,11 +1,11 @@
+import 'package:flutter/widgets.dart';
 import 'dart:developer';
-import 'package:bloc/bloc.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:movie_app/core/usecases/base_usecase.dart';
 import 'package:movie_app/movies/domain/entities/movie.dart';
-import 'package:movie_app/movies/domain/useCase/get_now_playing_useCase.dart';
-import 'package:movie_app/movies/domain/useCase/get_popular_movie_useCase.dart';
-import 'package:movie_app/movies/domain/useCase/get_topRated_movie_useCase.dart';
+import 'package:movie_app/movies/domain/useCase/get_now_playing_use_case.dart';
+import 'package:movie_app/movies/domain/useCase/get_popular_movie_use_case.dart';
+import 'package:movie_app/movies/domain/useCase/get_top_rated_movie_use_case.dart';
 import 'package:movie_app/movies/domain/useCase/get_upcoming_usecase.dart';
 import 'package:movie_app/movies/presentation/controller/movie_cubit/movie_states.dart';
 
@@ -13,7 +13,7 @@ class MovieCubit extends Cubit<MovieStates>{
   MovieCubit(this.getNowPlayingMoviesUseCAse, this.getPopularMoviesUseCase, this.getTopRatedMoviesUseCase, this.getUpcomingMovieUseCase,
 
       ) : super(MovieInitialState());
-  static MovieCubit get(context)=>BlocProvider.of(context);
+  static MovieCubit get(BuildContext context)=>BlocProvider.of(context);
 
 
   //now Playing

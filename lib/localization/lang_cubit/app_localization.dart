@@ -13,7 +13,7 @@ class AppLocalization{
 
   AppLocalization(this.locale);
 
-  static AppLocalization? of(context)=>Localizations.of<AppLocalization>(context,AppLocalization);
+  static AppLocalization? of(BuildContext context)=>Localizations.of<AppLocalization>(context,AppLocalization);
 
   Future<bool>load()async
   {

@@ -1,5 +1,5 @@
+import 'package:flutter/widgets.dart';
 import 'dart:developer';
-import 'package:bloc/bloc.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:movie_app/movies/domain/entities/video.dart';
 import 'package:movie_app/movies/domain/useCase/get_movie_video_usecase.dart';
@@ -8,7 +8,7 @@ import 'package:youtube_player_flutter/youtube_player_flutter.dart';
 
 class VideoCubit extends Cubit<VideoStates>{
   VideoCubit(this.getMovieVideoUseCase) : super(InitialVideoState());
-  static VideoCubit get(context)=>BlocProvider.of(context);
+  static VideoCubit get(BuildContext context)=>BlocProvider.of(context);
 
   final GetMovieVideoUseCase getMovieVideoUseCase;
   bool videoIsLoading=false;
