@@ -122,3 +122,6 @@ flutter:
 # everything else stays on the stable release.
 dependency_overrides:
   flutter_inappwebview_android: 1.2.0-beta.3
+  # google_maps_flutter_android 2.21.0 pulls flutter_plugin_android_lifecycle 2.0.15,
+  # whose Java source no longer compiles against the current Android embedding.
+  flutter_plugin_android_lifecycle: ^2.0.35

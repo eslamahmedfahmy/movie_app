@@ -50,10 +50,17 @@ Restrict the key to your app (package name or bundle id) in the Google Cloud con
 
 ## Dependency note
 
-`flutter_inappwebview_android` 1.1.3, which the stable `flutter_inappwebview` resolves to, still asks Gradle
-for `getDefaultProguardFile('proguard-android.txt')`, and AGP 9 refuses that, so the Android build failed.
-The fix only exists in the 1.2.0 line, which is still a pre-release, so `pubspec.yaml` pins that one
-implementation under `dependency_overrides` and leaves the rest of the family on the stable release.
+Two Android implementations are pinned in `pubspec.yaml` under `dependency_overrides`, because the versions
+the stable plugins resolve to no longer build on a current toolchain:
+
+- `flutter_inappwebview_android` 1.1.3 asks Gradle for `getDefaultProguardFile('proguard-android.txt')`,
+  which AGP 9 refuses. The fix is in the 1.2.0 line, still a pre-release, so only that implementation is
+  pinned to `1.2.0-beta.3` and the rest of the family stays on the stable release.
+- `google_maps_flutter_android` 2.21.0 pulls `flutter_plugin_android_lifecycle` 2.0.15, whose Java source
+  no longer compiles against the current Android embedding. Pinned forward to 2.0.35, the current stable.
+
+Both are the plugin's own code, not this app's, and both are noted here so the pins are not mistaken for
+this app's choices.
 
 ## Verification
 
