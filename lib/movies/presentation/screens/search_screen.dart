@@ -6,8 +6,8 @@ import 'package:movie_app/movies/presentation/controller/search_cubit/search_cub
 import 'package:movie_app/movies/presentation/controller/search_cubit/search_states.dart';
 
 class SearchScreen extends StatelessWidget {
-  SearchParameters searchItem;
-  SearchScreen({super.key, required this.searchItem});
+  final SearchParameters searchItem;
+  const SearchScreen({super.key, required this.searchItem});
 
   @override
   Widget build(BuildContext context) {

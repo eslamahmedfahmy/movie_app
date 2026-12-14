@@ -19,12 +19,12 @@ class _MapScreenState extends State<MapScreen> {
     LocationPermission locationPermission;
     services=await Geolocator.isLocationServiceEnabled();
     if(services==false){
+      if (!mounted) return;
       AwesomeDialog(
         context: context,
         title: "services",
         body: Text("services is not enabled!"),
-
-      )..show();
+      ).show();
     }
     locationPermission=await Geolocator.checkPermission();
 

@@ -1,7 +1,7 @@
 import 'package:movie_app/movies/domain/entities/search.dart';
 
 class SearchModel extends Search{
-  SearchModel({required int id, required String overview, required String title, required String backdropPath}) : super(id: id, overview: overview, title: title, backdropPath: backdropPath);
+  const SearchModel({required super.id, required super.overview, required super.title, required super.backdropPath});
 
   factory SearchModel.fromJson(Map<String,dynamic>json)=>SearchModel(
     id: json["id"]??"",

@@ -1,7 +1,7 @@
 import 'package:movie_app/movies/domain/entities/video.dart';
 
 class VideoModel extends Videos{
-  VideoModel({required String iso6391, required String iso31661, required String name, required String key, required String site, required int size, required String type, required bool official, required String publishedAt, required String id}) : super(iso6391: iso6391, iso31661: iso31661, name: name, key: key, site: site, size: size, type: type, official: official, publishedAt: publishedAt, id: id);
+  const VideoModel({required super.iso6391, required super.iso31661, required super.name, required super.key, required super.site, required super.size, required super.type, required super.official, required super.publishedAt, required super.id});
 
 
   factory VideoModel.fromJson(Map<String, dynamic> json) {

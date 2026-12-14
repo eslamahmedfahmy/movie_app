@@ -37,7 +37,7 @@ class DataSearch extends SearchDelegate{
 
   @override
   Widget buildResults(BuildContext context) {
-    return Container(child: Text(query));
+    return Text(query);
   }
 
   //محتوى البحث

@@ -23,7 +23,7 @@ import 'package:shimmer/shimmer.dart';
 import 'package:wiredash/wiredash.dart';
 
 class MovieScreen extends StatelessWidget {
-  MovieScreen({super.key});
+  const MovieScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -169,9 +169,7 @@ class MovieScreen extends StatelessWidget {
                   children: [
                     SizedBox(height: 5,),
                     //Now Playing
-                    Container(
-                      // color: Colors.blueGrey.withOpacity(.3),
-                      child: FadeIn(
+                    FadeIn(
 
                         duration: Duration(milliseconds: 500),
 
@@ -298,7 +296,6 @@ class MovieScreen extends StatelessWidget {
                           ),
                         ),
                       ),
-                    ),
                     //Popular
                     Column(
                       children: [
@@ -339,7 +336,7 @@ class MovieScreen extends StatelessWidget {
                             ],
                           ),
                         ),
-                        (state is PopularMovieErrorState)?Container(child: Text(state.message),):FadeIn(
+                        (state is PopularMovieErrorState)?Text(state.message):FadeIn(
                           duration: const Duration(milliseconds: 500),
                           child: SizedBox(
                             height: 170.0,

@@ -17,7 +17,7 @@ import 'package:shimmer/shimmer.dart';
 class MovieDetailsScreen extends StatelessWidget {
   final MovieDetailsParameters parameters;
   final MovieRecommendationParameters recommendationParameters;
-  MovieDetailsScreen({super.key, required this.parameters,required this.recommendationParameters});
+  const MovieDetailsScreen({super.key, required this.parameters,required this.recommendationParameters});
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +30,7 @@ class MovieDetailsScreen extends StatelessWidget {
           var cubit=MovieDetailsCubit.get(context);
 
 
-          String _showDuration(int runtime) {
+          String showDuration(int runtime) {
             final int hours = runtime ~/ 60;
             final int minutes = runtime % 60;
 
@@ -40,7 +40,7 @@ class MovieDetailsScreen extends StatelessWidget {
               return '${minutes}m';
             }
           }
-          String _showGenres(List<Genres> genres) {
+          String showGenres(List<Genres> genres) {
             String result = '';
             for (var genre in genres) {
               result += '${genre.name}, ';
@@ -52,7 +52,7 @@ class MovieDetailsScreen extends StatelessWidget {
 
             return result.substring(0, result.length - 2);
           }
-          Widget _showRecommendations() {
+          Widget showRecommendations() {
             return SliverGrid(
               delegate: SliverChildBuilderDelegate(
                     (context, index) {
@@ -63,7 +63,7 @@ class MovieDetailsScreen extends StatelessWidget {
                     child: ClipRRect(
                       borderRadius: const BorderRadius.all(Radius.circular(4.0)),
                       child: CachedNetworkImage(
-                        imageUrl: "${ApiConstance.baseImageUrl}${recommendation.backdrop_path!}",
+                        imageUrl: "${ApiConstance.baseImageUrl}${recommendation.backdropPath!}",
                         placeholder: (context, url) => Shimmer.fromColors(
                           baseColor: Colors.grey[850]!,
                           highlightColor: Colors.grey[800]!,
@@ -124,7 +124,7 @@ class MovieDetailsScreen extends StatelessWidget {
                         blendMode: BlendMode.dstIn,
                         child: CachedNetworkImage(
                           width: MediaQuery.of(context).size.width,
-                          imageUrl: "${ApiConstance.baseImageUrl}${cubit.movieDetial.backdrop_path}",
+                          imageUrl: "${ApiConstance.baseImageUrl}${cubit.movieDetial.backdropPath}",
                           fit: BoxFit.cover,
                         ),
                       ),
@@ -159,7 +159,7 @@ class MovieDetailsScreen extends StatelessWidget {
                                   borderRadius: BorderRadius.circular(4.0),
                                 ),
                                 child: Text(
-                                  cubit.movieDetial.release_date.split('-')[0],
+                                  cubit.movieDetial.releaseDate.split('-')[0],
                                   style: const TextStyle(
                                     fontSize: 16.0,
                                     fontWeight: FontWeight.w500,
@@ -176,7 +176,7 @@ class MovieDetailsScreen extends StatelessWidget {
                                   ),
                                   const SizedBox(width: 4.0),
                                   Text(
-                                    (cubit.movieDetial.vote_average / 2).toStringAsFixed(1),
+                                    (cubit.movieDetial.voteAverage / 2).toStringAsFixed(1),
                                     style: const TextStyle(
                                       fontSize: 16.0,
                                       fontWeight: FontWeight.w500,
@@ -185,7 +185,7 @@ class MovieDetailsScreen extends StatelessWidget {
                                   ),
                                   const SizedBox(width: 4.0),
                                   Text(
-                                    '(${cubit.movieDetial.vote_average})',
+                                    '(${cubit.movieDetial.voteAverage})',
                                     style: const TextStyle(
                                       fontSize: 1.0,
                                       fontWeight: FontWeight.w500,
@@ -196,7 +196,7 @@ class MovieDetailsScreen extends StatelessWidget {
                               ),
                               const SizedBox(width: 16.0),
                               Text(
-                                _showDuration(cubit.movieDetial.runtime),
+                                showDuration(cubit.movieDetial.runtime),
                                 style: const TextStyle(
                                   color: Colors.white70,
                                   fontSize: 16.0,
@@ -217,7 +217,7 @@ class MovieDetailsScreen extends StatelessWidget {
                           ),
                           const SizedBox(height: 8.0),
                           Text(
-                            'Genres: ${_showGenres(cubit.movieDetial.genres)}',
+                            'Genres: ${showGenres(cubit.movieDetial.genres)}',
                             style: const TextStyle(
                               color: Colors.white70,
                               fontSize: 12.0,
@@ -274,7 +274,7 @@ class MovieDetailsScreen extends StatelessWidget {
                 // Tab(text: 'More like this'.toUpperCase()),
                 SliverPadding(
                   padding: const EdgeInsets.fromLTRB(16.0, 0.0, 16.0, 24.0),
-                  sliver: _showRecommendations(),
+                  sliver: showRecommendations(),
                 ),
               ],
             ):Center(child: CircularProgressIndicator()),

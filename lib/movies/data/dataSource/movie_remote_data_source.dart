@@ -165,5 +165,5 @@ String getPath( String path,{required Map<String, dynamic> params}){
       paramsString+='&$key=$value';
     });
   }
-  return "${ApiConstance.baseUrl}$path?api_key=${ApiConstance.apiKey}${paramsString}";
+  return "${ApiConstance.baseUrl}$path?api_key=${ApiConstance.apiKey}$paramsString";
 }

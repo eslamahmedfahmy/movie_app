@@ -29,7 +29,7 @@ class AppDialog extends StatelessWidget {
             ),
 
           ),
-          if(image!=null)image else Image.network("https://www.themoviedb.org/assets/2/v4/marketing/sheldon-1a29d9f7807771f061c5a3799a61ed2f0a84505553c70fc99719df02335d9746.png"),
+          image,
           TextButton(
             onPressed: (){
               Navigator.pop(context);

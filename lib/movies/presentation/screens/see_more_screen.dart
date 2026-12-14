@@ -8,10 +8,10 @@ import 'package:movie_app/movies/presentation/screens/movie_detail.dart';
 import 'package:shimmer/shimmer.dart';
 
 class SeeMoreScreen extends StatelessWidget {
-  late List result;
-  late String appBarTitle;
-  bool moviesIsLoading;
-  SeeMoreScreen({super.key, required this.result,required this.appBarTitle,this.moviesIsLoading=false});
+  final List result;
+  final String appBarTitle;
+  final bool moviesIsLoading;
+  const SeeMoreScreen({super.key, required this.result,required this.appBarTitle,this.moviesIsLoading=false});
 
   @override
   Widget build(BuildContext context) {

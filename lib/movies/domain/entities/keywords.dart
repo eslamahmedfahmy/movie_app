@@ -1,4 +1,3 @@
-import 'package:equatable/equatable.dart';
 
 class Keywords {
   int? id;
@@ -11,7 +10,7 @@ class Keywords {
     if (json['keywords'] != null) {
       keywordsData = <KeywordsData>[];
       json['keywords'].forEach((v) {
-        keywordsData!.add(new KeywordsData.fromJson(v));
+        keywordsData!.add(KeywordsData.fromJson(v));
       });
     }
   }

@@ -7,7 +7,7 @@ import 'package:movie_app/movies/presentation/controller/video_cubit/video_state
 
 class VideoWidget extends StatelessWidget {
   final VideoParameters videoParameters;
-  VideoWidget({super.key, required this.videoParameters});
+  const VideoWidget({super.key, required this.videoParameters});
 
   @override
   Widget build(BuildContext context) {

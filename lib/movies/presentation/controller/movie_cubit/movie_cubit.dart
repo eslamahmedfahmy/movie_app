@@ -95,7 +95,7 @@ class MovieCubit extends Cubit<MovieStates>{
     }catch (e){
       emit(UpcomingMovieErrorState(message: e.toString()));
       upcomingIsLoading=false;
-      return log("upComing Error="+e.toString());
+      return log("upComing Error=${e.toString()}");
     }
   }
 
@@ -122,7 +122,7 @@ class MovieCubit extends Cubit<MovieStates>{
     }
     catch(e){
       emit(TopRatedMovieErrorState(message: e.toString()));
-      return log("error="+e.toString());
+      return log("error=${e.toString()}");
     }
   }
 

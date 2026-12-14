@@ -10,11 +10,11 @@ abstract class Failure extends Equatable{
 }
 
 class ServerFailure extends Failure{
-  const ServerFailure(String message) : super(message);
+  const ServerFailure(super.message);
 
 }
 
 class DataBaseFailure extends Failure{
-  const DataBaseFailure(String message) : super(message);
+  const DataBaseFailure(super.message);
 
 }
