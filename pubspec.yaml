@@ -114,3 +114,11 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/custom-fonts/#from-packages
+
+# flutter_inappwebview_android 1.1.3 (the version flutter_inappwebview 6.1.5
+# resolves to) still asks Gradle for getDefaultProguardFile('proguard-android.txt'),
+# which AGP 9 refuses, so the Android build fails. The fix is in the 1.2.0 line,
+# which is still a pre-release, so only that one implementation is pinned here and
+# everything else stays on the stable release.
+dependency_overrides:
+  flutter_inappwebview_android: 1.2.0-beta.3

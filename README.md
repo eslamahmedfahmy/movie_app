@@ -48,6 +48,13 @@ The map screen uses `google_maps_flutter`, which needs your own Google Maps API 
 
 Restrict the key to your app (package name or bundle id) in the Google Cloud console.
 
+## Dependency note
+
+`flutter_inappwebview_android` 1.1.3, which the stable `flutter_inappwebview` resolves to, still asks Gradle
+for `getDefaultProguardFile('proguard-android.txt')`, and AGP 9 refuses that, so the Android build failed.
+The fix only exists in the 1.2.0 line, which is still a pre-release, so `pubspec.yaml` pins that one
+implementation under `dependency_overrides` and leaves the rest of the family on the stable release.
+
 ## Verification
 
 Checked on this branch:
