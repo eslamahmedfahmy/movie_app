@@ -1,6 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:movie_app/check_internet/internet_cubit/check_internet_cubit.dart';
 import 'package:movie_app/check_internet/internet_cubit/check_internet_states.dart';
 import 'package:movie_app/core/services/service_locator.dart';
@@ -20,7 +19,7 @@ void main() {
 }
 
 class MyApp extends StatelessWidget {
-  MyApp({Key? key}) : super(key: key);
+  const MyApp({super.key});
 
   // This widget is the root of your application.
   @override

@@ -1,5 +1,5 @@
 import 'dart:convert';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:movie_app/localization/lang_cubit/languages.dart';
 
@@ -13,7 +13,7 @@ class AppLocalization{
 
   AppLocalization(this.locale);
 
-  static AppLocalization? of(context)=>Localizations.of<AppLocalization>(context,AppLocalization);
+  static AppLocalization? of(BuildContext context)=>Localizations.of<AppLocalization>(context,AppLocalization);
 
   Future<bool>load()async
   {

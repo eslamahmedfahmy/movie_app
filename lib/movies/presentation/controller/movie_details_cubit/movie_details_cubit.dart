@@ -1,18 +1,18 @@
+import 'package:flutter/widgets.dart';
 import 'dart:developer';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:bloc/bloc.dart';
 import 'package:movie_app/movies/domain/entities/keywords.dart';
 import 'package:movie_app/movies/domain/entities/movie_details.dart';
 import 'package:movie_app/movies/domain/entities/recommendations.dart';
-import 'package:movie_app/movies/domain/useCase/getKeywordUseCase.dart';
-import 'package:movie_app/movies/domain/useCase/get_movie_details_useCase.dart';
-import 'package:movie_app/movies/domain/useCase/get_movie_recommendation_useCase.dart';
+import 'package:movie_app/movies/domain/useCase/get_keyword_use_case.dart';
+import 'package:movie_app/movies/domain/useCase/get_movie_details_use_case.dart';
+import 'package:movie_app/movies/domain/useCase/get_movie_recommendation_use_case.dart';
 import 'package:movie_app/movies/presentation/controller/movie_details_cubit/movies_details_states.dart';
 
 
 class MovieDetailsCubit extends Cubit<MovieDetailsStates>{
   MovieDetailsCubit( this.getMovieDetailsUseCase, this.getMovieRecommendationUseCase, this.getKeywordsUseCase) : super(InitialMovieDetailsState());
-  static MovieDetailsCubit get(context)=>BlocProvider.of(context);
+  static MovieDetailsCubit get(BuildContext context)=>BlocProvider.of(context);
 
   final GetMovieDetailsUseCase getMovieDetailsUseCase;
   bool movieDetailIsLoading=false;

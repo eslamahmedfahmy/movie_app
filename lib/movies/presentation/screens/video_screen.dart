@@ -1,8 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:movie_app/core/services/service_locator.dart';
-import 'package:movie_app/movies/domain/entities/video.dart';
 import 'package:movie_app/movies/domain/useCase/get_movie_video_usecase.dart';
 import 'package:movie_app/movies/presentation/controller/video_cubit/video_cubit.dart';
 import 'package:movie_app/movies/presentation/controller/video_cubit/video_states.dart';
@@ -11,7 +10,7 @@ import 'package:youtube_player_flutter/youtube_player_flutter.dart';
 class VideoScreen extends StatefulWidget {
   final VideoParameters videoParameters;
 
-  VideoScreen({Key? key,required this.videoParameters}) : super(key: key);
+  const VideoScreen({super.key, required this.videoParameters});
 
   @override
   State<VideoScreen> createState() => _VideoScreenState();
@@ -37,7 +36,6 @@ class _VideoScreenState extends State<VideoScreen> {
         listener: (context,state){},
         builder: (context,state){
           var cubit=VideoCubit.get(context);
-          List<Videos> video=cubit.videos;
 
           return Scaffold(
             appBar: AppBar(title: Text("Watch Trailers"),),

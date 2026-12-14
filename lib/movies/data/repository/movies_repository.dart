@@ -8,8 +8,8 @@ import 'package:movie_app/movies/domain/entities/movie_details.dart';
 import 'package:movie_app/movies/domain/entities/recommendations.dart';
 import 'package:movie_app/movies/domain/entities/video.dart';
 import 'package:movie_app/movies/domain/repository/base_movie_repo.dart';
-import 'package:movie_app/movies/domain/useCase/get_movie_details_useCase.dart';
-import 'package:movie_app/movies/domain/useCase/get_movie_recommendation_useCase.dart';
+import 'package:movie_app/movies/domain/useCase/get_movie_details_use_case.dart';
+import 'package:movie_app/movies/domain/useCase/get_movie_recommendation_use_case.dart';
 import 'package:movie_app/movies/domain/useCase/get_movie_video_usecase.dart';
 import 'package:movie_app/movies/domain/useCase/get_search_usecase.dart';
 

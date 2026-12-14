@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movie_app/movies/domain/entities/movie.dart';
 
 
@@ -37,7 +37,7 @@ class DataSearch extends SearchDelegate{
 
   @override
   Widget buildResults(BuildContext context) {
-    return Container(child: Text(query));
+    return Text(query);
   }
 
   //محتوى البحث

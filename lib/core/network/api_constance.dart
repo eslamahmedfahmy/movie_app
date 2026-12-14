@@ -9,9 +9,9 @@ class ApiConstance{
   static const String upcomingMoviesPath="$baseUrl/movie/upcoming?api_key=$apiKey";
 
   static  String movieDetailsPath(int movieId)=>"$baseUrl/movie/$movieId?api_key=$apiKey";
-  static  String movieRecommendationPath(int RecommendationId)=>"$baseUrl/movie/$RecommendationId/recommendations?api_key=$apiKey";
+  static  String movieRecommendationPath(int recommendationId)=>"$baseUrl/movie/$recommendationId/recommendations?api_key=$apiKey";
   static  String videoPath(int videoId)=>"$baseUrl/movie/$videoId/videos?api_key=$apiKey";
-  static  String movieSearchPath(String searchItem)=>"$baseUrl/search/movie?api_key=$apiKey&query=${searchItem}";
+  static  String movieSearchPath(String searchItem)=>"$baseUrl/search/movie?api_key=$apiKey&query=$searchItem";
 
   static const String baseImageUrl="https://image.tmdb.org/t/p/w500";
 

@@ -1,7 +1,7 @@
 import 'package:movie_app/movies/domain/entities/movie.dart';
 
 class MovieModel extends Movie{
-  const MovieModel({required int id, required String overview, required String title, required String backdropPath, required List<int> genreIds, required dynamic voteAverage, required String releaseDate}) : super(id: id, overview: overview, title: title, backdropPath: backdropPath, genreIds: genreIds, voteAverage: voteAverage, releaseDate: releaseDate);
+  const MovieModel({required super.id, required super.overview, required super.title, required super.backdropPath, required super.genreIds, required super.voteAverage, required super.releaseDate});
 
   factory MovieModel.fromJson(Map<String,dynamic>json)=>MovieModel(
     id: json["id"],

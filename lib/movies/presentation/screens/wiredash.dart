@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:wiredash/wiredash.dart';
 
 /// Feedback overlay. Credentials come from --dart-define so they are not in git:
@@ -6,7 +6,7 @@ import 'package:wiredash/wiredash.dart';
 class WiredashApp extends StatelessWidget {
   final Widget child;
 
-  const WiredashApp({Key? key, required this.child}) : super(key: key);
+  const WiredashApp({super.key, required this.child});
 
   static const _projectId = String.fromEnvironment('WIREDASH_PROJECT_ID',
       defaultValue: 'not-configured');

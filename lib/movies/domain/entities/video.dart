@@ -12,7 +12,7 @@ class Videos extends Equatable{
   final String publishedAt;
   final String id;
 
-  Videos(
+  const Videos(
       {
         required this.iso6391,
         required this.iso31661,

@@ -1,10 +1,10 @@
 import 'package:awesome_dialog/awesome_dialog.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 
 class MapScreen extends StatefulWidget {
-  const MapScreen({Key? key}) : super(key: key);
+  const MapScreen({super.key});
 
   @override
   State<MapScreen> createState() => _MapScreenState();
@@ -19,12 +19,12 @@ class _MapScreenState extends State<MapScreen> {
     LocationPermission locationPermission;
     services=await Geolocator.isLocationServiceEnabled();
     if(services==false){
+      if (!mounted) return;
       AwesomeDialog(
         context: context,
         title: "services",
         body: Text("services is not enabled!"),
-
-      )..show();
+      ).show();
     }
     locationPermission=await Geolocator.checkPermission();
 
@@ -81,10 +81,7 @@ class _MapScreenState extends State<MapScreen> {
           TextButton(
               onPressed:()async{
                 c1=await getLatLng();
-                List<Placemark> placemarks = await Geocoding().placemarkFromCoordinates(c1.latitude,c1.longitude);
-                //لو عايز احسب المسافه ما بين منطقتين
-                var distanceBetween=Geolocator.distanceBetween(c1.latitude, c1.longitude, 29.412864, 30.871979);
-                var distanceKM=distanceBetween/1000;
+                await Geocoding().placemarkFromCoordinates(c1.latitude,c1.longitude);
               }, child: Text("Show Lat And Lang")),
         ],
       ),

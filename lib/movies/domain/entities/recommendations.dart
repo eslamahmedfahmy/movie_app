@@ -2,11 +2,11 @@ import 'package:equatable/equatable.dart';
 
 class Recommendations extends Equatable {
   final int id;
-  final String ? backdrop_path;
+  final String ? backdropPath;
 
-  Recommendations({required this.id,required this.backdrop_path});
+  const Recommendations({required this.id,required this.backdropPath});
 
   @override
   // TODO: implement props
-  List<Object?> get props =>[id,backdrop_path];
+  List<Object?> get props =>[id,backdropPath];
 }

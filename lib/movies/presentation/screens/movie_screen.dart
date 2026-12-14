@@ -1,7 +1,7 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:movie_app/core/network/api_constance.dart';
@@ -10,8 +10,8 @@ import 'package:movie_app/localization/lang_cubit/app_localization.dart';
 import 'package:movie_app/localization/lang_cubit/lang_cubit.dart';
 import 'package:movie_app/localization/lang_cubit/lang_states.dart';
 import 'package:movie_app/localization/lang_cubit/translation_constants.dart';
-import 'package:movie_app/movies/domain/useCase/get_movie_details_useCase.dart';
-import 'package:movie_app/movies/domain/useCase/get_movie_recommendation_useCase.dart';
+import 'package:movie_app/movies/domain/useCase/get_movie_details_use_case.dart';
+import 'package:movie_app/movies/domain/useCase/get_movie_recommendation_use_case.dart';
 import 'package:movie_app/movies/presentation/component/app_dialog.dart';
 import 'package:movie_app/movies/presentation/controller/movie_cubit/movie_cubit.dart';
 import 'package:movie_app/movies/presentation/controller/movie_cubit/movie_states.dart';
@@ -23,7 +23,7 @@ import 'package:shimmer/shimmer.dart';
 import 'package:wiredash/wiredash.dart';
 
 class MovieScreen extends StatelessWidget {
-  MovieScreen({Key? key}) : super(key: key);
+  const MovieScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -169,9 +169,7 @@ class MovieScreen extends StatelessWidget {
                   children: [
                     SizedBox(height: 5,),
                     //Now Playing
-                    Container(
-                      // color: Colors.blueGrey.withOpacity(.3),
-                      child: FadeIn(
+                    FadeIn(
 
                         duration: Duration(milliseconds: 500),
 
@@ -298,7 +296,6 @@ class MovieScreen extends StatelessWidget {
                           ),
                         ),
                       ),
-                    ),
                     //Popular
                     Column(
                       children: [
@@ -339,7 +336,7 @@ class MovieScreen extends StatelessWidget {
                             ],
                           ),
                         ),
-                        (state is PopularMovieErrorState)?Container(child: Text(state.message),):FadeIn(
+                        (state is PopularMovieErrorState)?Text(state.message):FadeIn(
                           duration: const Duration(milliseconds: 500),
                           child: SizedBox(
                             height: 170.0,
