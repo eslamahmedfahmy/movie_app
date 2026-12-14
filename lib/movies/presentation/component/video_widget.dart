@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:movie_app/core/services/service_locator.dart';
 import 'package:movie_app/movies/domain/useCase/get_movie_video_usecase.dart';
@@ -7,7 +7,7 @@ import 'package:movie_app/movies/presentation/controller/video_cubit/video_state
 
 class VideoWidget extends StatelessWidget {
   final VideoParameters videoParameters;
-  VideoWidget({Key? key,required this.videoParameters}) : super(key: key);
+  VideoWidget({super.key, required this.videoParameters});
 
   @override
   Widget build(BuildContext context) {

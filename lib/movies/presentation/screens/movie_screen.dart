@@ -1,7 +1,7 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:movie_app/core/network/api_constance.dart';
@@ -23,7 +23,7 @@ import 'package:shimmer/shimmer.dart';
 import 'package:wiredash/wiredash.dart';
 
 class MovieScreen extends StatelessWidget {
-  MovieScreen({Key? key}) : super(key: key);
+  MovieScreen({super.key});
 
   @override
   Widget build(BuildContext context) {

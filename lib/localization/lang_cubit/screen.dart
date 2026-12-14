@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movie_app/localization/lang_cubit/app_localization.dart';
 import 'package:movie_app/localization/lang_cubit/languages.dart';
 import 'package:movie_app/localization/lang_cubit/translation_constants.dart';
 
 class Screen extends StatelessWidget {
-  const Screen({ Key? key }) : super(key: key);
+  const Screen({ super.key});
 
   @override
   Widget build(BuildContext context) {

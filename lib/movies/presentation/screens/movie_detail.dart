@@ -1,6 +1,6 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:movie_app/core/network/api_constance.dart';
@@ -17,7 +17,7 @@ import 'package:shimmer/shimmer.dart';
 class MovieDetailsScreen extends StatelessWidget {
   final MovieDetailsParameters parameters;
   final MovieRecommendationParameters recommendationParameters;
-  MovieDetailsScreen({Key? key,required this.parameters,required this.recommendationParameters}) : super(key: key);
+  MovieDetailsScreen({super.key, required this.parameters,required this.recommendationParameters});
 
   @override
   Widget build(BuildContext context) {

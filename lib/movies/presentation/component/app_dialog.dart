@@ -1,13 +1,13 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AppDialog extends StatelessWidget {
   final String title,decription,buttonText;
   final Widget image;
 
-  const AppDialog({Key? key,required this.title,
+  const AppDialog({super.key, required this.title,
     required this.decription,
     required this.buttonText,
-    required this.image,}) : super(key: key);
+    required this.image,});
 
   @override
   Widget build(BuildContext context) {

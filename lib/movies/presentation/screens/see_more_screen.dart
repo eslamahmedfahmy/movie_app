@@ -1,6 +1,6 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movie_app/core/network/api_constance.dart';
 import 'package:movie_app/movies/domain/useCase/get_movie_details_useCase.dart';
 import 'package:movie_app/movies/domain/useCase/get_movie_recommendation_useCase.dart';
@@ -11,7 +11,7 @@ class SeeMoreScreen extends StatelessWidget {
   late List result;
   late String appBarTitle;
   bool moviesIsLoading;
-  SeeMoreScreen({Key? key,required this.result,required this.appBarTitle,this.moviesIsLoading=false}) : super(key: key);
+  SeeMoreScreen({super.key, required this.result,required this.appBarTitle,this.moviesIsLoading=false});
 
   @override
   Widget build(BuildContext context) {
