@@ -38,7 +38,7 @@ class MyApp extends StatelessWidget {
           if (state is ChangeLanguageState) {
             return WiredashApp(
               child: MaterialApp(
-                title: 'Flutter Demo',
+                title: 'Movie App',
                 debugShowCheckedModeBanner: false,
                 theme: ThemeData.dark().copyWith(
                   scaffoldBackgroundColor: Colors.grey.shade900,
